@@ -20,6 +20,8 @@ $footer_social = array(
 $active_social = array_filter( $footer_social, function ( $data ) {
 	return ! empty( $data['url'] );
 } );
+
+$footer_bio = trim( wp_strip_all_tags( (string) sm_get_option( 'sm_seo_bio', '' ) ) );
 ?>
 
 <footer class="site-footer" id="site-footer">
@@ -27,8 +29,38 @@ $active_social = array_filter( $footer_social, function ( $data ) {
 
 		<div class="site-footer__brand">
 			<p class="site-footer__name">Santiago<br>Moraes</p>
-			<p class="site-footer__copy">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> &middot; <?php esc_html_e( 'Todos los derechos reservados', 'santiago-moraes' ); ?></p>
+			<?php if ( $footer_bio ) : ?>
+				<p class="site-footer__bio"><?php echo esc_html( $footer_bio ); ?></p>
+			<?php endif; ?>
+			<p class="site-footer__copy">&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( $logo_text ); ?> &middot; <?php esc_html_e( 'Todos los derechos reservados', 'santiago-moraes' ); ?></p>
 		</div>
+
+		<?php
+		if ( has_nav_menu( 'footer' ) ) :
+			wp_nav_menu(
+				array(
+					'theme_location'       => 'footer',
+					'container'            => 'nav',
+					'container_class'      => 'footer-nav',
+					'container_aria_label' => __( 'Pie de página', 'santiago-moraes' ),
+					'menu_class'           => 'footer-nav__list',
+					'depth'                => 1,
+					'fallback_cb'          => false,
+				)
+			);
+		else :
+			?>
+			<nav class="footer-nav" aria-label="<?php esc_attr_e( 'Pie de página', 'santiago-moraes' ); ?>">
+				<ul class="footer-nav__list">
+					<li><a href="<?php echo esc_url( sm_cancionero_url() ); ?>"><?php esc_html_e( 'Cancionero', 'santiago-moraes' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/#discos' ) ); ?>"><?php esc_html_e( 'Discos', 'santiago-moraes' ); ?></a></li>
+					<li><a href="<?php echo esc_url( home_url( '/#shows' ) ); ?>"><?php esc_html_e( 'Shows', 'santiago-moraes' ); ?></a></li>
+					<li><a href="<?php echo esc_url( sm_contact_url() ); ?>"><?php esc_html_e( 'Contacto', 'santiago-moraes' ); ?></a></li>
+				</ul>
+			</nav>
+			<?php
+		endif;
+		?>
 
 		<?php if ( $active_social ) : ?>
 			<div class="footer-social">

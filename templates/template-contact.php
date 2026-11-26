@@ -101,7 +101,7 @@ $maps_url      = sm_get_option( 'sm_contact_maps_url', '' );
 				if ( $has_contact_social ) :
 				?>
 				<div class="contact-social">
-					<h3 class="contact-social__title"><?php esc_html_e( 'Seguinos', 'santiago-moraes' ); ?></h3>
+					<h2 class="contact-social__title"><?php esc_html_e( 'Seguinos', 'santiago-moraes' ); ?></h2>
 					<div class="contact-social__links">
 						<?php foreach ( $social_links as $mod_key => $info ) :
 							$url = sm_get_option( $mod_key, '' );

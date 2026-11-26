@@ -131,13 +131,29 @@ function sm_migrate_cancionero() {
 add_action( 'init', 'sm_migrate_cancionero', 20 );
 
 /**
- * Flush rewrite rules once per rules version (has_archive changed for "cancion").
+ * Virtual files (site.webmanifest, llms.txt) must not get the trailing-slash
+ * canonical redirect: /llms.txt → /llms.txt/ breaks clients that expect a file.
+ *
+ * @param string|false $redirect_url Redirect target computed by core.
+ * @return string|false
+ */
+function sm_skip_canonical_for_virtual_files( $redirect_url ) {
+	if ( get_query_var( 'sm_manifest' ) || get_query_var( 'sm_llms' ) ) {
+		return false;
+	}
+	return $redirect_url;
+}
+add_filter( 'redirect_canonical', 'sm_skip_canonical_for_virtual_files' );
+
+/**
+ * Flush rewrite rules once per rules version. Bump the version whenever a
+ * rewrite rule is added or changed (v2: cancion has_archive, v3: llms.txt).
  * Runs after every CPT/taxonomy is registered.
  */
 function sm_maybe_flush_rewrites() {
-	if ( '2' !== get_option( 'sm_rewrite_version' ) ) {
+	if ( '3' !== get_option( 'sm_rewrite_version' ) ) {
 		flush_rewrite_rules( false );
-		update_option( 'sm_rewrite_version', '2', false );
+		update_option( 'sm_rewrite_version', '3', false );
 	}
 }
 add_action( 'init', 'sm_maybe_flush_rewrites', 99 );

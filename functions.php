@@ -82,6 +82,11 @@ require SM_THEME_DIR . '/inc/seo.php';
 require SM_THEME_DIR . '/inc/schema.php';
 
 /**
+ * llms.txt / llms-full.txt for AI assistants.
+ */
+require SM_THEME_DIR . '/inc/llms.php';
+
+/**
  * Performance optimizations.
  */
 require SM_THEME_DIR . '/inc/performance.php';

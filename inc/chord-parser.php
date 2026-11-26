@@ -273,6 +273,7 @@ function sm_render_chord_viewer( $raw_lyrics, $original_key = '' ) {
 	ob_start();
 	?>
 	<div class="chord-viewer" data-original-key="<?php echo esc_attr( $original_key ); ?>">
+		<h2 class="sr-only"><?php esc_html_e( 'Letra y acordes', 'santiago-moraes' ); ?></h2>
 
 		<div class="chord-viewer__controls">
 			<div class="chord-viewer__controls-group chord-viewer__controls-group--transpose">

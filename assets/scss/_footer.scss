@@ -43,12 +43,50 @@
     color: $color-ochre;
   }
 
+  &__bio {
+    font-family: $font-body;
+    font-size: 15px;
+    line-height: 1.5;
+    max-width: 52ch;
+    margin: 0;
+  }
+
   &__copy {
     font-family: $font-mono;
     font-size: 11px;
     letter-spacing: $ls-mono;
     text-transform: uppercase;
     margin: 0;
+  }
+}
+
+// Footer navigation (menu "footer" or the built-in fallback)
+.footer-nav {
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    @include mobile-only {
+      justify-content: center;
+    }
+  }
+
+  a {
+    font-family: $font-mono;
+    font-size: 11px;
+    letter-spacing: $ls-mono;
+    text-transform: uppercase;
+    color: $color-footer-text;
+    text-decoration: none;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-ochre;
+    }
   }
 }
 

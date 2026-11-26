@@ -134,16 +134,24 @@ function sm_bandsintown_normalize_event( $item ) {
 	}
 
 	return array(
-		'ts'       => $ts,
-		'day'      => gmdate( 'j', $ts ),
-		'month'    => $months[ (int) gmdate( 'n', $ts ) - 1 ],
-		'time'     => gmdate( 'H:i', $ts ),
-		'title'    => $title,
-		'venue'    => $name,
-		'city'     => implode( ', ', $city_parts ),
-		'url'      => esc_url_raw( (string) $url ),
-		'free'     => ! empty( $item['free'] ),
-		'sold_out' => ! empty( $item['sold_out'] ),
+		'ts'          => $ts,
+		'day'         => gmdate( 'j', $ts ),
+		'month'       => $months[ (int) gmdate( 'n', $ts ) - 1 ],
+		'time'        => gmdate( 'H:i', $ts ),
+		'title'       => $title,
+		'venue'       => $name,
+		'city'        => implode( ', ', $city_parts ),
+		'url'         => esc_url_raw( (string) $url ),
+		'free'        => ! empty( $item['free'] ),
+		'sold_out'    => ! empty( $item['sold_out'] ),
+		// Address parts for MusicEvent structured data (inc/schema.php).
+		'street'      => sanitize_text_field( (string) ( $venue['street_address'] ?? '' ) ),
+		'city_name'   => sanitize_text_field( (string) ( $venue['city'] ?? '' ) ),
+		'region'      => sanitize_text_field( (string) ( $venue['region'] ?? '' ) ),
+		'postal_code' => sanitize_text_field( (string) ( $venue['postal_code'] ?? '' ) ),
+		'country'     => sanitize_text_field( (string) ( $venue['country'] ?? '' ) ),
+		'lat'         => isset( $venue['latitude'] ) ? (float) $venue['latitude'] : 0,
+		'lng'         => isset( $venue['longitude'] ) ? (float) $venue['longitude'] : 0,
 	);
 }
 

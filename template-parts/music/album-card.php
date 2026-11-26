@@ -41,7 +41,8 @@ $meta = array_filter( array( $is_demo ? __( 'Descartes', 'santiago-moraes' ) : '
 				false,
 				array(
 					'loading' => $eager ? 'eager' : 'lazy',
-					'alt'     => '',
+					/* translators: %s: album name */
+					'alt'     => sprintf( __( 'Portada del disco %s', 'santiago-moraes' ), $album_term->name ),
 					'class'   => 'disco-card__img',
 				)
 			);

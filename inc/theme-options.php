@@ -205,6 +205,52 @@ function sm_theme_options_schema() {
 			),
 		),
 
+		'seo' => array(
+			'label'  => __( 'SEO', 'santiago-moraes' ),
+			'fields' => array(
+				'_seo_note'               => array(
+					'type'  => 'note',
+					'label' => __( 'Automático', 'santiago-moraes' ),
+					'text'  => __( 'Títulos, descripciones, canonical, Open Graph, datos estructurados (artista, discos, canciones con letra, shows), sitemap y llms.txt se generan solos a partir del contenido. Acá solo se ajusta lo que describe al artista.', 'santiago-moraes' ),
+				),
+				'sm_seo_home_title'       => array(
+					'type'        => 'text',
+					'label'       => __( 'Título de la home (SEO)', 'santiago-moraes' ),
+					'placeholder' => __( 'Santiago Moraes – Letras y acordes, discos y shows', 'santiago-moraes' ),
+					'description' => __( 'Máximo 60 caracteres. Vacío = el texto del placeholder.', 'santiago-moraes' ),
+				),
+				'sm_seo_home_description' => array(
+					'type'        => 'textarea',
+					'label'       => __( 'Descripción de la home (SEO)', 'santiago-moraes' ),
+					'rows'        => 3,
+					'description' => __( 'Entre 120 y 160 caracteres. Vacío = descripción automática con la cantidad de canciones y discos.', 'santiago-moraes' ),
+				),
+				'sm_seo_bio'              => array(
+					'type'        => 'textarea',
+					'label'       => __( 'Bio corta del artista', 'santiago-moraes' ),
+					'rows'        => 4,
+					'description' => __( 'Dos o tres oraciones: quién es, de dónde, qué hace. Se muestra en el pie de página y la usan Google y los asistentes de IA (schema MusicGroup, llms.txt).', 'santiago-moraes' ),
+				),
+				'sm_seo_origin'           => array(
+					'type'        => 'text',
+					'label'       => __( 'Ciudad de origen', 'santiago-moraes' ),
+					'placeholder' => 'Buenos Aires, Argentina',
+				),
+				'sm_seo_genres'           => array(
+					'type'        => 'text',
+					'label'       => __( 'Géneros', 'santiago-moraes' ),
+					'placeholder' => 'Canción de autor, Folk, Indie',
+					'description' => __( 'Separados por coma. Vacío = los del placeholder.', 'santiago-moraes' ),
+				),
+				'sm_seo_same_as'          => array(
+					'type'        => 'textarea',
+					'label'       => __( 'Otros perfiles oficiales', 'santiago-moraes' ),
+					'rows'        => 4,
+					'description' => __( 'Una URL por línea: Apple Music, Deezer, Wikipedia, MusicBrainz, Genius, etc. Las redes de la pestaña Redes Sociales y Bandsintown ya se incluyen.', 'santiago-moraes' ),
+				),
+			),
+		),
+
 		'tracking' => array(
 			'label'  => __( 'Tracking', 'santiago-moraes' ),
 			'fields' => array(

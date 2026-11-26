@@ -30,7 +30,7 @@ $genres      = get_the_terms( $song_id, 'genero' );
 	<?php // ── Escuchar Card ── ?>
 	<?php if ( $spotify || $youtube || $soundcloud ) : ?>
 		<div class="song-sidebar__card">
-			<h3 class="song-sidebar__card-title"><?php esc_html_e( 'Escuchar', 'santiago-moraes' ); ?></h3>
+			<h2 class="song-sidebar__card-title"><?php esc_html_e( 'Escuchar', 'santiago-moraes' ); ?></h2>
 			<div class="song-sidebar__links">
 				<?php if ( $spotify ) : ?>
 					<a href="<?php echo esc_url( $spotify ); ?>" class="song-sidebar__link song-sidebar__link--spotify" target="_blank" rel="noopener noreferrer">
@@ -57,7 +57,7 @@ $genres      = get_the_terms( $song_id, 'genero' );
 	<?php // ── Detalles Card ── ?>
 	<?php if ( $original_key || $album_name || $year || ( $capo && (int) $capo > 0 ) || $tempo || ( $genres && ! is_wp_error( $genres ) ) ) : ?>
 		<div class="song-sidebar__card">
-			<h3 class="song-sidebar__card-title"><?php esc_html_e( 'Detalles', 'santiago-moraes' ); ?></h3>
+			<h2 class="song-sidebar__card-title"><?php esc_html_e( 'Detalles', 'santiago-moraes' ); ?></h2>
 			<dl class="song-sidebar__details">
 				<?php if ( $original_key ) : ?>
 					<div class="song-sidebar__detail">
@@ -125,12 +125,12 @@ $genres      = get_the_terms( $song_id, 'genero' );
 		if ( $album_songs->have_posts() ) :
 			?>
 			<div class="song-sidebar__card">
-				<h3 class="song-sidebar__card-title">
+				<h2 class="song-sidebar__card-title">
 					<?php
 					/* translators: %s: album name */
 					printf( esc_html__( 'Del álbum %s', 'santiago-moraes' ), esc_html( $album_term->name ) );
 					?>
-				</h3>
+				</h2>
 				<ul class="song-sidebar__tracklist">
 					<?php
 					while ( $album_songs->have_posts() ) :
@@ -178,7 +178,7 @@ $genres      = get_the_terms( $song_id, 'genero' );
 	if ( $related_songs->have_posts() ) :
 		?>
 		<div class="song-sidebar__card">
-			<h3 class="song-sidebar__card-title"><?php esc_html_e( 'Más canciones con acordes', 'santiago-moraes' ); ?></h3>
+			<h2 class="song-sidebar__card-title"><?php esc_html_e( 'Más canciones con acordes', 'santiago-moraes' ); ?></h2>
 			<ul class="song-sidebar__related">
 				<?php
 				while ( $related_songs->have_posts() ) :
